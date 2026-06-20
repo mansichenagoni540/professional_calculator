@@ -1,0 +1,184 @@
+:root {
+    --panel-bg: rgba(22, 26, 41, 0.75);
+    --panel-border: rgba(255, 255, 255, 0.08);
+    --screen-bg: rgba(10, 12, 22, 0.6);
+    
+    --btn-num: rgba(255, 255, 255, 0.04);
+    --btn-num-hover: rgba(255, 255, 255, 0.1);
+    --btn-op: rgba(99, 102, 241, 0.2);
+    --btn-op-hover: rgba(99, 102, 241, 0.4);
+    --btn-op-text: #a5b4fc;
+    --btn-ctrl: rgba(239, 68, 68, 0.15);
+    --btn-ctrl-hover: rgba(239, 68, 68, 0.3);
+    --btn-ctrl-text: #fca5a5;
+    --btn-sci: rgba(16, 185, 129, 0.15);
+    --btn-sci-hover: rgba(16, 185, 129, 0.3);
+    --btn-sci-text: #34d399;
+    
+    --text-main: #f8fafc;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+    background-color: #0b0f19;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* --- Animated Fluid Background Orbs --- */
+.bg-gradient-1, .bg-gradient-2, .bg-gradient-3 {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: -1;
+    opacity: 0.4;
+}
+.bg-gradient-1 { width: 500px; height: 500px; background: radial-gradient(circle, #4338ca 0%, transparent 70%); top: -10%; left: -10%; animation: drift 18s infinite alternate ease-in-out; }
+.bg-gradient-2 { width: 600px; height: 600px; background: radial-gradient(circle, #db2777 0%, transparent 70%); bottom: -20%; right: -10%; animation: drift 25s infinite alternate-reverse ease-in-out; }
+.bg-gradient-3 { width: 400px; height: 400px; background: radial-gradient(circle, #06b6d4 0%, transparent 70%); top: 40%; left: 50%; animation: drift 20s infinite alternate ease-in-out 2s; }
+
+@keyframes drift {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(60px, 40px) scale(1.1); }
+}
+
+/* --- Calculator Chassis --- */
+.calculator {
+    width: 360px;
+    background: var(--panel-bg);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid var(--panel-border);
+    padding: 28px;
+    border-radius: 24px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+    overflow: hidden;
+}
+
+/* --- Premium Display Screen Layout --- */
+.screen-container {
+    background: var(--screen-bg);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    padding: 16px 20px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+}
+
+.screen-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.brand {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.3);
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.mode-indicator {
+    font-size: 0.65rem;
+    color: var(--btn-sci-text);
+    font-weight: 700;
+    margin-bottom: 4px;
+    text-align: right;
+    letter-spacing: 1px;
+}
+
+.toggle-btn {
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.4);
+    cursor: pointer;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.toggle-btn:hover {
+    color: var(--btn-sci-text);
+    transform: rotate(90deg);
+}
+
+.display {
+    color: var(--text-main);
+    font-size: 2.5rem;
+    text-align: right;
+    font-weight: 300;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+/* --- Dynamic Scientific Panel Drawer --- */
+.scientific-panel {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    max-height: 0;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                opacity 0.3s ease,
+                transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                margin-bottom 0.4s ease;
+    pointer-events: none;
+}
+
+/* State when expanded by JS toggling */
+.scientific-panel.open {
+    max-height: 160px; /* Adapts to button contents */
+    opacity: 1;
+    transform: translateY(0);
+    margin-bottom: 16px;
+    pointer-events: auto;
+}
+
+/* --- Base Key Animations --- */
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.btn {
+    background: var(--btn-num);
+    color: var(--text-main);
+    font-size: 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.01);
+    border-radius: 12px;
+    padding: 16px 0;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.btn:hover { background: var(--btn-num-hover); }
+.btn:active { transform: scale(0.95); }
+
+.btn-op { background: var(--btn-op); color: var(--btn-op-text); font-weight: 500; }
+.btn-op:hover { background: var(--btn-op-hover); }
+
+.btn-ctrl { background: var(--btn-ctrl); color: var(--btn-ctrl-text); }
+.btn-ctrl:hover { background: var(--btn-ctrl-hover); }
+
+.btn-sci { background: var(--btn-sci); color: var(--btn-sci-text); font-size: 1.05rem; padding: 12px 0; }
+.btn-sci:hover { background: var(--btn-sci-hover); }
+
+.btn-equal {
+    background: linear-gradient(135deg, #6366f1, #4f46e5);
+    grid-row: span 2;
+    height: 100%;
+    font-weight: 600;
+}
+.btn-equal:hover { background: linear-gradient(135deg, #818cf8, #6366f1); }
+
+.btn-zero { grid-column: span 2; }
